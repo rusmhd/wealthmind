@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WealthMind HQ - Finance Gamified</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;800;900&family=DM+Sans:wght@500;700;800&family=JetBrains+Mono:wght@600;700&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #000000;
+            color: #E5E5E5;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .green {
+            color: #10B981;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px;
+            border-bottom: 1px solid #1A1A1A;
+        }
+        
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #999999;
+            margin-bottom: 24px;
+        }
+        
+        .brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #10B981;
+            margin-bottom: 12px;
+        }
+        
+        .tagline {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: #B3B3B3;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+        
+        .main-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 32px;
+            color: #FFFFFF;
+        }
+        
+        .deck {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(18px, 2.5vw, 22px);
+            color: #B3B3B3;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            max-width: 700px;
+        }
+        
+        .subhead {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #B3B3B3;
+            margin-bottom: 48px;
+            line-height: 1.8;
+        }
+        
+        .subhead-big {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #10B981;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+        
+        .cta-button {
+            font-family: 'DM Sans', sans-serif;
+            display: inline-block;
+            padding: 20px 56px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #000000;
+            background: #FFFFFF;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            background: #F5F5F5;
+        }
+        
+        /* Letter Section */
+        .letter-section {
+            background: #000000;
+            padding: 100px 24px;
+            border-bottom: 1px solid #1A1A1A;
+        }
+        
+        .greeting {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            margin-bottom: 32px;
+            color: #E5E5E5;
+        }
+        
+        .body-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+            color: #B3B3B3;
+        }
+        
+        .body-text strong {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+        
+        .crossed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .big-statement {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 900;
+            line-height: 1.3;
+            color: #FFFFFF;
+            margin: 72px 0 48px;
+            text-align: center;
+        }
+        
+        .divider {
+            text-align: center;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin: 80px 0;
+            padding: 40px 0;
+            border-top: 1px solid #1A1A1A;
+            border-bottom: 1px solid #1A1A1A;
+            letter-spacing: 1px;
+        }
+        
+        .problem-list {
+            background: #0A0A0A;
+            border: 1px solid #1A1A1A;
+            border-left: 3px solid #333333;
+            padding: 32px;
+            margin: 48px 0;
+            border-radius: 8px;
+        }
+        
+        .problem-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .problem-list li {
+            font-family: 'Inter', sans-serif;
+            font-size: 17px;
+            color: #B3B3B3;
+            margin-bottom: 16px;
+            padding-left: 8px;
+        }
+        
+        .checkmark-list {
+            margin: 32px 0;
+        }
+        
+        .checkmark-list p {
+            font-family: 'Manrope', sans-serif;
+            font-size: 18px;
+            line-height: 2;
+            margin-bottom: 12px;
+            color: #B3B3B3;
+        }
+        
+        /* Features Section */
+        .features-section {
+            background: #000000;
+            padding: 100px 24px;
+            border-bottom: 1px solid #1A1A1A;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 900;
+            color: #FFFFFF;
+            margin-bottom: 16px;
+        }
+        
+        .features-box {
+            background: #0A0A0A;
+            border: 1px solid #1A1A1A;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 48px;
+        }
+        
+        .feature-item {
+            border-bottom: 1px solid #1A1A1A;
+            padding: 32px;
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .feature-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+        
+        .feature-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            color: #666666;
+        }
+        
+        .feature-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: #B3B3B3;
+            line-height: 1.7;
+        }
+        
+        .value-summary {
+            text-align: center;
+            margin-top: 48px;
+            padding: 32px;
+            background: #0A0A0A;
+            border: 1px solid #1A1A1A;
+            border-radius: 12px;
+        }
+        
+        .total-value {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 18px;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+        
+        .your-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: #10B981;
+        }
+        
+        .value-note {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            color: #B3B3B3;
+            margin-top: 24px;
+            line-height: 1.7;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: #0A0A0A;
+            padding: 100px 24px;
+            border-bottom: 1px solid #1A1A1A;
+        }
+        
+        .stats-intro {
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            color: #B3B3B3;
+            text-align: center;
+            margin-bottom: 64px;
+            line-height: 1.8;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: #000000;
+            border: 1px solid #1A1A1A;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            border-color: #333333;
+        }
+        
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(44px, 7vw, 64px);
+            font-weight: 900;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #B3B3B3;
+            margin-bottom: 12px;
+        }
+        
+        .stat-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #999999;
+            line-height: 1.6;
+        }
+        
+        /* Comparison Section */
+        .comparison-section {
+            background: #000000;
+            padding: 100px 24px;
+            border-bottom: 1px solid #1A1A1A;
+        }
+        
+        .comparison-wrapper {
+            max-width: 900px;
+            margin: 64px auto 0;
+        }
+        
+        .comparison-table {
+            background: #0A0A0A;
+            border: 1px solid #1A1A1A;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .comparison-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #000000;
+            border-bottom: 1px solid #1A1A1A;
+        }
+        
+        .comparison-header-item {
+            font-family: 'DM Sans', sans-serif;
+            padding: 28px 32px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        
+        .comparison-header-item:first-child {
+            color: #B3B3B3;
+            border-right: 1px solid #1A1A1A;
+        }
+        
+        .comparison-header-item:last-child {
+            color: #FFFFFF;
+        }
+        
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid #1A1A1A;
+        }
+        
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+        
+        .comparison-cell {
+            font-family: 'Manrope', sans-serif;
+            padding: 24px 32px;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        .comparison-cell:first-child {
+            color: #999999;
+            border-right: 1px solid #1A1A1A;
+        }
+        
+        .comparison-cell:last-child {
+            color: #B3B3B3;
+            font-weight: 500;
+        }
+        
+        /* Final Section */
+        .final-section {
+            background: #000000;
+            padding: 120px 24px;
+            text-align: center;
+            border-bottom: 1px solid #1A1A1A;
+        }
+        
+        .final-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 6vw, 52px);
+            font-weight: 900;
+            margin-bottom: 48px;
+            color: #FFFFFF;
+        }
+        
+        .final-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 19px;
+            color: #B3B3B3;
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+        
+        .choice-box {
+            max-width: 700px;
+            margin: 64px auto;
+            text-align: left;
+        }
+        
+        .choice-title {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 16px;
+        }
+        
+        .choice-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            color: #B3B3B3;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+        
+        .final-cta-text {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            color: #FFFFFF;
+            margin: 48px 0 40px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .comparison-header,
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-header-item:first-child,
+            .comparison-cell:first-child {
+                border-right: none;
+                border-bottom: 1px solid #1A1A1A;
+            }
+            
+            .feature-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="eyebrow">Attention Teens & Young Hustlers (Ages 13-18)</div>
+            <h1 class="main-headline">
+                Master Money Skills.<br>
+                Zero Risk. <span class="green">Pure Game.</span>
+            </h1>
+            <div class="brand">WEALTHMIND HQ</div>
+            <div class="tagline">Finance Gamified.</div>
+            <div class="subhead-big">
+                No boring lectures.<br>
+                No real money at risk.<br>
+                No $5,000 courses.
+            </div>
+            <p class="subhead">
+                Just a <span class="green">digital playground</span> where you actually get better at investing, budgeting, and building businesses<br>
+                for <span class="green">free.</span>
+            </p>
+            <a href="#" class="cta-button">Claim Your Spot on the Waitlist</a>
+        </div>
+    </section>
+
+    <!-- Letter -->
+    <section class="letter-section">
+        <div class="container">
+            <p class="greeting">Hey there,</p>
+            
+            <p class="body-text">
+                If you're someone who wants to <span class="green">practice <span class="crossed">Learn</span></span> budgeting, investing, and running a business...
+            </p>
+            
+            <p class="body-text">
+                Without spending a single dime of real money,
+            </p>
+            
+            <p class="body-text">
+                Then I've got something real good for you.
+            </p>
+            
+            <p class="body-text">Keep reading ;)</p>
+            
+            <div style="margin: 64px 0;"></div>
+            
+            <p class="body-text">
+                It's 2025, and everyone's talking about finance.
+            </p>
+            
+            <div class="problem-list">
+                <ul>
+                    <li>Finance videos? <strong style="color: #FFFFFF;">Millions of views.</strong></li>
+                    <li>Courses promising "financial freedom"? <strong style="color: #FFFFFF;">Selling like crazy.</strong></li>
+                    <li>TikTok gurus flexing fake checks? <strong style="color: #FFFFFF;">Everywhere.</strong></li>
+                    <li>Instagram coaches spreading fake advice to young people who don't know better.</li>
+                </ul>
+            </div>
+            
+            <p class="body-text">
+                And sure, it seems like learning finance is the way out.
+            </p>
+            
+            <p class="body-text">But here's the truth nobody says:</p>
+            
+            <h2 class="big-statement">
+                Learning about finance is the most useless thing you can do...
+            </h2>
+            
+            <p class="body-text" style="text-align: center;">
+                <strong>...if you're just reading textbooks.</strong>
+            </p>
+            
+            <p class="body-text">Let me explain.</p>
+            
+            <p class="body-text">
+                Finance education will help you understand the economy.
+            </p>
+            
+            <p class="body-text">
+                That is, <strong>if you're still living in 1987.</strong>
+            </p>
+            
+            <h2 class="big-statement">Traditional Finance Education SUCKS</h2>
+            
+            <div class="problem-list">
+                <ul>
+                    <li>Old textbooks written before the internet existed.</li>
+                    <li>Boring PowerPoints that put you to sleep in 30 seconds.</li>
+                    <li>Zero real-world practice.</li>
+                </ul>
+            </div>
+            
+            <p class="body-text">
+                By the time you actually NEED these skills?
+            </p>
+            
+            <p class="body-text"><strong>You're screwed.</strong></p>
+            
+            <p class="body-text">
+                You'll open your first bank account and have no clue what "APR" means.<br>
+                You'll get your first paycheck and blow it all in 3 days.<br>
+                You'll hear about stocks and think, "I'll learn that later."
+            </p>
+            
+            <p class="body-text">
+                Except <strong>"later" never comes.</strong>
+            </p>
+            
+            <div class="divider">BUT HERE'S WHERE IT GETS INTERESTING...</div>
+            
+            <p class="body-text">What if you could:</p>
+            
+            <div class="checkmark-list">
+                <p>✓ Practice buying stocks with <span class="green">$1,000,000 in fake money</span> (no joke)</p>
+                <p>✓ Build a business, test your ideas, and see if they actually work</p>
+                <p>✓ Learn by <span class="green">doing</span> — not by reading 47-page PDFs</p>
+                <p>✓ Build money habits that make you <span class="green">smarter and more disciplined</span></p>
+                <p>✓ Figure out what works through <span class="green">real hands-on practice</span></p>
+            </div>
+            
+            <p class="body-text">Without spending real money?</p>
+            
+            <p class="body-text">That's not fantasy.</p>
+            
+            <p class="body-text"><strong>That's WealthMind HQ.</strong></p>
+            
+            <h2 class="big-statement">
+                "We turned boring finance into a <span class="green">game</span> that actually makes you money-smart."
+            </h2>
+            
+            <p class="body-text">
+                We took everything that makes video games addictive...
+            </p>
+            
+            <p class="body-text">
+                XP systems. Daily streaks. Achievements. Leaderboards. Competition.
+            </p>
+            
+            <p class="body-text">
+                And combined it with <span class="green">real financial education.</span>
+            </p>
+            
+            <p class="body-text">The result?</p>
+            
+            <p class="body-text">
+                A platform where you learn by <strong>DOING,</strong> not memorizing.<br>
+                Where you make mistakes with fake money so you don't make them with real money later.<br>
+                Where getting better at finance feels like <span class="green">leveling up in your favorite game.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Here's What You Get Inside WealthMind HQ</h2>
+            </div>
+            
+            <div class="features-box">
+                <div class="feature-item">
+                    <div class="feature-header">
+                        <div class="feature-title">📈 SANDBOX INVESTING SIMULATOR</div>
+                        <div class="feature-value">$997</div>
+                    </div>
+                    <p class="feature-desc">Trade real stocks with $1M fake money. Learn what works. Lose nothing.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-header">
+                        <div class="feature-title">💰 FAKE WALLET TRAINER</div>
+                        <div class="feature-value">$343</div>
+                    </div>
+                    <p class="feature-desc">Get a fake paycheck. Pay fake bills. See what happens when you overspend. (Spoiler: it's not pretty)</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-header">
+                        <div class="feature-title">🏢 BUSINESS SIMULATOR</div>
+                        <div class="feature-value">$565</div>
+                    </div>
+                    <p class="feature-desc">Build a virtual business from scratch. Make REAL decisions about pricing, hiring. Watch your P&L and learn what works.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-header">
+                        <div class="feature-title">🤖 AI MONEY COACH "MINDY"</div>
+                        <div class="feature-value">$597</div>
+                    </div>
+                    <p class="feature-desc">Ask ANY money question, get instant answers. Available 24/7 — like a finance tutor in your pocket.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-header">
+                        <div class="feature-title">📚 MINI-COURSES</div>
+                        <div class="feature-value">$497</div>
+                    </div>
+                    <p class="feature-desc">3-5 minute lessons on investing & business. No fluff. No boring stuff. Just what you ACTUALLY need to know.</p>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-header">
+                        <div class="feature-title">🏆 XP, LEADERBOARDS & CHALLENGES</div>
+                        <div class="feature-value">$297</div>
+                    </div>
+                    <p class="feature-desc">Earn points for lessons and smart trades. Compete with investors globally. Stay motivated with daily challenges.</p>
+                </div>
+            </div>
+            
+            <div class="value-summary">
+                <div class="total-value">TOTAL VALUE: $3,296</div>
+                <div class="your-price">YOUR PRICE: $0</div>
+                <p class="value-note">
+                    Built on real practice, not theories.<br>
+                    Every outcome here comes from users training <span class="green">real money skills.</span>
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 48px;">
+                <a href="#" class="cta-button">Join the Waitlist Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why This Actually Works</h2>
+                <p style="font-family: 'Inter', sans-serif; font-size: 17px; color: #999999; margin-top: 8px;">(Unlike Everything Else You've Tried)</p>
+            </div>
+            
+            <p class="stats-intro">
+                From our beta testers who've practiced with WealthMind:
+            </p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">$1M+</div>
+                    <div class="stat-label">Virtual Capital Managed</div>
+                    <div class="stat-desc">Practice investing with zero real-world risk. Make mistakes. Learn. Repeat. No real money touched. Ever.</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">Complete 3+ Modules</div>
+                    <div class="stat-desc">Users level up their money knowledge in the first 7 days. Because it actually feels like playing, not studying.</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Create First Real Budget</div>
+                    <div class="stat-desc">Half our users build and manage a real financial plan within 30 days. They go from clueless to confident fast.</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">60%</div>
+                    <div class="stat-label">Feel Confident Investing</div>
+                    <div class="stat-desc">Our modules turn confusion into clear, repeatable decision-making. "I finally get how stocks work" - actual user quote.</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Minutes Daily Practice</div>
+                    <div class="stat-desc">Real money practice that sharpens your investing and budgeting skills. Not binge-watching. Building actual habits.</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-number">7+</div>
+                    <div class="stat-label">Day Streaks Built</div>
+                    <div class="stat-desc">Transform one-time learning into consistent money habits. Just like your Snapchat streaks, but this one makes you richer.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison -->
+    <section class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Say Goodbye To... Say Hello To...</h2>
+            </div>
+            
+            <div class="comparison-wrapper">
+                <div class="comparison-table">
+                    <div class="comparison-header">
+                        <div class="comparison-header-item">Say Goodbye To...</div>
+                        <div class="comparison-header-item">Say Hello To...</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-cell">Boring finance classes that put you to sleep</div>
+                        <div class="comparison-cell">Learning that feels as addictive as your favorite game</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-cell">Fear of losing real money while learning</div>
+                        <div class="comparison-cell">$1M in virtual capital — practice with zero risk</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-cell">Expensive courses costing $2,000–$5,000+</div>
+                        <div class="comparison-cell">100% FREE access to all lessons, tools, and simulations</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-cell">Confusing jargon that makes everything harder</div>
+                        <div class="comparison-cell">Simple, clear answers from Mindy AI that finally make money click</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-cell">Learning alone with zero motivation</div>
+                        <div class="comparison-cell">Leaderboards, challenges, and friendly competition that keep you consistent</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-cell">Waiting until you're "older" to understand money</div>
+                        <div class="comparison-cell">Building real skills right now — before you actually need them</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-cell">Theory with no real-world use</div>
+                        <div class="comparison-cell">Hands-on scenarios that teach you how money actually works</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div class="comparison-cell">No feedback on what went wrong</div>
+                        <div class="comparison-cell">Instant insights that show you exactly how to improve</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 64px;">
+                <a href="#" class="cta-button">Sign Me Up Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final -->
+    <section class="final-section">
+        <div class="container">
+            <h2 class="final-headline">If You're Still Here,<br>You Already Know What's Up</h2>
+            
+            <p class="final-text">
+                <strong>The gap is widening as you read right now.</strong>
+            </p>
+            
+            <p class="final-text">
+                The teens who join the waitlist first?<br>
+                They'll be the ones practicing with their first fake million...<br>
+                ...and earning their parents' trust to handle <span class="green">REAL money</span> sooner.
+            </p>
+            
+            <p class="final-text">You've got 2 choices:</p>
+            
+            <div class="choice-box">
+                <h3 class="choice-title">CHOICE #1:</h3>
+                <p class="choice-text">
+                    Move on and spend the next few years learning the hard way.<br>
+                    Bouncing between overpriced courses, fake gurus, and trial-by-fire mistakes with real money.<br>
+                    Blow your first paycheck. Panic about investing. Regret not starting sooner.
+                </p>
+                
+                <h3 class="choice-title">CHOICE #2:</h3>
+                <p class="choice-text">
+                    Spend 10-15 minutes a day in WealthMind HQ.<br>
+                    Play the game that teaches you real finance.<br>
+                    So that when you turn 18, you're not starting from zero.
+                </p>
+            </div>
+            
+            <p class="final-cta-text">
+                You know which one feels better.
+            </p>
+            
+            <p class="final-cta-text">
+                <span class="green">Let's get you in the game.</span>
+            </p>
+            
+            <a href="#" class="cta-button">Claim Your Spot — Join the Waitlist</a>
+        </div>
+    </section>
+</body>
+</html>
